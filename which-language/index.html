@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which language fits the way you think?</title>
+<meta name="claude:search" content="A 25-question personality quiz from Mug and Mind that matches the way you think to one of 16 languages. You tap through everyday questions and get a language, a word English has no single word for, shown on a mug, and a fuller report. Off-white, sage green and black page with a smiling mug in a graduation cap.">
+<style>
+:root{color-scheme:light;--bg:#fafaf8;--card:#fff;--ink:#181812;--soft:#44463e;--mute:#666960;--clay:#b3ccb7;--deep:#181812;--line:rgba(24,24,18,.16)}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Avenir Next",Avenir,"Nunito Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:0 16px 40px}
+header{display:flex;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:15px}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:20px;line-height:1.25;font-weight:800}
+button{font:inherit;cursor:pointer;min-height:46px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{border:0;border-radius:50px;padding:14px 40px;font-weight:700;font-size:17px;background:var(--deep);color:#fff}
+.go:hover{background:#3a3b33}
+.alt{border:1.5px solid var(--line);border-radius:50px;padding:10px 24px;font-weight:700;background:var(--card);color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:12px}
+.card p{color:var(--soft);margin-top:8px}
+footer{text-align:center;font-size:13px;color:var(--mute);padding-top:28px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><svg width="28" height="28" viewBox="0 0 200 220" aria-hidden="true"><use href="#mug"/></svg>Mug and Mind</header>
+
+<style>
+#start{text-align:center;padding-top:26px}
+#start svg{width:210px;display:block;margin:0 auto 14px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#start p{color:var(--soft);margin:14px auto 22px;max-width:30em}
+</style>
+<section id="start">
+<svg viewBox="0 0 200 220" role="img" aria-label="A smiling mug wearing a graduation cap">
+<g id="mug"><path d="M50,90V188Q50,195 57,195H143Q150,195 150,188V90" fill="#ffffff" stroke="#181812" stroke-width="4" stroke-linejoin="round"/><path d="M47,90H153" stroke="#181812" stroke-width="3.5" stroke-linecap="round"/><path d="M150,104Q180,107 180,137Q180,167 150,170" fill="none" stroke="#181812" stroke-width="4" stroke-linecap="round"/><path d="M52,152Q76,146 100,152Q124,158 148,152V188Q148,194 142,194H58Q52,194 52,188Z" fill="#b3ccb7"/><path d="M50,108H64M50,126H61M50,144H64M50,162H61" stroke="#181812" stroke-width="2" stroke-linecap="round"/><circle cx="87" cy="122" r="4" fill="#181812"/><circle cx="113" cy="122" r="4" fill="#181812"/><path d="M85,134Q100,144 115,134" fill="none" stroke="#181812" stroke-width="2.5" stroke-linecap="round"/><path d="M57,84L100,70L143,84L100,98Z" fill="#181812"/><path d="M77,90V103Q100,112 123,103V90" fill="#181812"/><path d="M100,77Q138,82 140,100" stroke="#b3ccb7" stroke-width="1.8" fill="none"/><rect x="137" y="100" width="7" height="11" rx="2" fill="#b3ccb7"/></g></svg>
+<h1>Which language fits the way you think?</h1>
+<p>25 everyday questions. 16 languages. One of them already works the way your mind does.</p>
+<button class="go" id="begin">Start the quiz</button>
+<p style="font-size:14px;color:var(--mute);margin-top:14px">About 5 minutes. Your answers stay on your device.</p>
+</section>
+
+<style>
+#quiz{padding-top:18px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--clay);transition:width .3s}
+.count{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin:8px 0 18px}
+#q{font-size:clamp(22px,5.4vw,27px);line-height:1.25;font-weight:800;margin-bottom:18px;text-wrap:balance}
+#opts{display:grid;gap:10px;margin-bottom:18px}
+#opts button{display:flex;align-items:center;text-align:left;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);line-height:1.4;min-height:56px}
+#opts button:hover{border-color:var(--ink)}
+#opts button[aria-pressed=true]{border-color:var(--ink);background:#e3eee5;font-weight:600}
+</style>
+<section id="quiz" hidden>
+<div class="bar"><i id="fill"></i></div>
+<div class="count"><span id="num"></span><span>Go with your first instinct</span></div>
+<h2 id="q" tabindex="-1"></h2>
+<div id="opts"></div>
+<button class="alt" id="back">Back</button>
+</section>
+
+<style>
+#res{padding-top:22px}
+.hero{background:var(--clay);color:var(--ink);border-radius:18px;padding:28px 20px 24px;text-align:center}
+.hero small{font-size:15px;}
+.hero h1{font-size:clamp(42px,12vw,64px);margin:2px 0 8px}
+.hero q{font-size:19px;line-height:1.35;quotes:none;display:block;max-width:24em;margin:0 auto}
+.hero svg{width:min(300px,82%);margin:18px auto 0;display:block}
+.w{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+.w b{font-size:21px;display:block;line-height:1.3}.w em{font-style:normal;color:var(--ink);font-weight:600;display:block}.w p{margin-top:4px}
+.r{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px;font-size:15px;color:var(--soft)}
+.r div{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.r i{display:block;height:100%;background:var(--clay)}
+.card ol{padding-left:22px;color:var(--soft)}.card li{margin-top:8px;padding-left:4px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+</style>
+<section id="res" hidden></section>
+<footer>Mug and Mind. An original quiz, made for fun and self-reflection. It is not a psychological or aptitude test.</footer>
+</main>
+<script>
+{
+const DK=['D','L','E','S','Y','T','M','P','I','C'];
+const DN=['Detail','Logic','Feeling','Social radar','Systems','Rhythm','Metaphor','Practicality','Inner world','Community'];
+const HOW={
+Ph:['The Listener','You catch sounds that other people miss. Start {L} with your ears: listen a lot, repeat out loud, and let grammar come later. Copying one short clip a day until you match its melody will take you further than a page of rules.'],
+Gr:['The Pattern Feeler','You sense when a sentence is off before you can say why. Read and listen to real {L} early, even if you follow only half. Use grammar notes afterward, to confirm what you already suspected.'],
+Ind:['The Code Breaker','Give you three examples and you find the rule. Learn {L} from lots of short, similar sentences instead of rule lists. Guess the pattern first, then check it. The guess is what makes it stick.'],
+Mc:['The Connector','New things stay with you when they hook onto something old. Skip bare word lists. Give each {L} word a picture, a place or a silly story, and learn word families together.']};
+const MIND={
+E:['People first','You get into a new world through its people. Begin {L} with stories, songs and conversations, and let the grammar fill in once you care who is speaking.'],
+S:['System first','You relax once you can see how something is built. Give yourself a week with the skeleton of {L}: word order, verbs, the main endings. After that, real sentences will feel like proof rather than noise.'],
+B:['Both sides','You move easily between people and patterns. With {L}, follow your mood: a drama episode on tired days, a grammar puzzle on sharp ones. Switching will keep you going.']};
+const TIME={
+past:['You look back','Things that are over still have weight for you. Learn {L} through memory: write three lines about a day you still think about, and add to them as your vocabulary grows.'],
+pres:['You live in now','You learn when you have something to say today. Skip the five-year plan for {L}. Ask what you want to say this afternoon, and learn exactly that.'],
+fut:['You look ahead','You run on destinations. Put a real date on {L}: a trip, a film without subtitles, a first ten-minute call. Then work backward from it.'],
+cyc:['You see circles','You notice when life rhymes with itself. Study {L} in loops: return to the same song, page or episode every month and enjoy how much more you hear.']};
+// k code, n name, t line, h class hours, m mug word, s mug gloss, nr why, ex words, ac plan, v weights (same as the original quiz)
+const LG=[
+{k:'JPN',n:'Japanese',t:'You live in the half second everyone else skips.',h:2200,m:'木漏れ日',s:'sunlight through leaves',nr:'You notice the pause before the answer, the light in the room, the thing nobody said. Japanese leaves a lot of meaning in exactly those places: in silence, in small sentence endings, in what is politely left out. You already pay attention there.',ex:[['木漏れ日 (komorebi)','Sunlight filtering through leaves','A whole small scene in one noun. It is the kind of thing you notice and then have no word for.'],['間 (ma)','The meaningful space between things','A pause, a gap, an empty corner that belongs there. It is part of the composition.'],['物の哀れ (mono no aware)','Tenderness toward things because they pass','Not quite sadness. It is what cherry blossoms feel like on the last day.']],ac:['Learn hiragana by hand in the first two weeks. Writing it slows you down to the right speed.','Watch a quiet show such as Midnight Diner and listen for what characters leave out.','Collect one feeling word a week and tie it to a moment from your own life.'],v:[3,0,0,2,0,1,1,0,3,0]},
+{k:'FRE',n:'French',t:'There is a calm debate going on in your head at all times.',h:750,m:"l'esprit de l'escalier",s:'the perfect reply, too late',nr:'You like a thought to be properly built before you say it. French rewards that. It loves a clear position, a “yes, but”, and a sentence that arrives exactly where it promised to. You have been thinking in French-shaped paragraphs for years.',ex:[["L'esprit de l'escalier",'The perfect comeback you think of too late','Literally “staircase wit”: it comes to you on the way out.'],['Dépaysement','The strangeness of being somewhere that is not home','Part disorientation, part freedom. You are briefly nobody in particular.'],['Flâner','To wander a city with no aim at all','The lack of purpose is the purpose.']],ac:['Spend two weeks on spelling-to-sound patterns such as eau, oi and ent. French spelling is a code, and you like codes.','Practice “d’un côté… de l’autre” (on one hand, on the other) until arguing in French feels natural.','Listen to RFI’s Journal en français facile and pick out the main point of each story.'],v:[1,3,0,0,0,0,2,0,1,0]},
+{k:'ESP',n:'Spanish',t:'You are not afraid to feel things, or to let it show.',h:600,m:'sobremesa',s:'the talk after the meal',nr:'You feel first and explain later, and you are warmer for it. Spanish has room for that. It gives emotion its own verb forms, and its speakers tend to meet a learner’s first clumsy sentence with real enthusiasm.',ex:[['Sobremesa','The time spent talking at the table after a meal','The food is over. The reason you came is just starting.'],['Vergüenza ajena','Embarrassment on someone else’s behalf','The full-body cringe when a stranger’s speech goes wrong.'],['Madrugada','The hours between midnight and dawn','Too late to be night, too early to be morning.']],ac:['Start with ten feeling words, each in a sentence that is true about you.','Pick one song and learn every line. Spanish vowels are steady, so singing is good practice.','Book a conversation in your first month. You learn fastest with a person in front of you.'],v:[0,0,3,1,0,2,0,0,0,0]},
+{k:'GER',n:'German',t:'You are not doing a task. You are building a system.',h:900,m:'Fingerspitzengefühl',s:'fingertip feeling',nr:'You take a messy thing apart, label the pieces and put it back together better. German is made for that. Long words are smaller words clicked together, and the grammar that scares other people looks to you like a well-organized drawer.',ex:[['Fingerspitzengefühl','An instinct for handling delicate situations','Literally “fingertip feeling”: knowing just how hard to press.'],['Verschlimmbessern','To make something worse by trying to improve it','One verb for every home repair you regret.'],['Weltschmerz','The ache of the world not being what it should be','Literally “world pain”.']],ac:['Draw the articles as one table: der, die, das across four cases. Once you see the grid, it stops being memorization.','Learn words by their parts: Kranken (sick) plus Haus (house) is Krankenhaus, a hospital.','Follow Deutsche Welle’s free Nicos Weg course, one episode a day.'],v:[0,3,0,0,3,0,0,1,0,0]},
+{k:'KOR',n:'Korean',t:'You always know who in the room needs to be noticed.',h:2200,m:'눈치',s:'reading the room',nr:'You read a room before you sit down: who is tired, who is left out, who is about to speak. Korean asks for that in every sentence, because verb endings change with who you are talking to. For you it will feel like good manners with grammar attached.',ex:[['눈치 (nunchi)','The skill of reading a room without being told','In Korean you can be quick at it, slow at it, or have none.'],['정 (jeong)','The attachment that grows from time spent together','Not romance and not quite friendship. It is why you miss a neighbor.'],['눈물겹다 (nunmul-gyeopda)','So touching that it brings you close to tears','Used for kindness, effort and stubborn love.']],ac:['Learn Hangul first. Many people can sound it out within a week or two.','Watch Reply 1988 and notice how speech changes between friends, parents and neighbors.','Learn 수고했어요 (sugo-haesseoyo), a warm “you worked hard” for the end of the day.'],v:[1,0,0,3,0,1,0,0,0,0]},
+{k:'ARA',n:'Arabic',t:'You can feel which words are related.',h:2200,m:'طرب',s:'ecstasy through music',nr:'For you, one idea wakes up five others. Arabic works the same way. Most words grow from a three-letter root, so book, writer, office and library are visibly family. Learn a root and a whole neighborhood lights up.',ex:[['طرب (tarab)','The ecstasy that music can put you in','The moment a song stops being background and takes over.'],['سمر (samar)','Staying up late into the night talking with friends','The conversation that should have ended two hours ago.'],['يسعد صباحك (yis‘id sabahak)','May your morning be made happy','An everyday greeting that is also a small wish.']],ac:['Learn the alphabet, then collect roots. Start with k-t-b, the family of everything written.','Listen to Umm Kulthum or Fairuz before you understand a word. Let the sound win you over.','Choose one spoken dialect alongside Modern Standard Arabic, so you can both read and chat.'],v:[0,1,0,0,0,2,3,0,0,0]},
+{k:'RUS',n:'Russian',t:'You see a border in the blue that others miss.',h:1100,m:'тоска',s:'longing without a name',nr:'You do not stop at “blue”, or at “fine”. You want to know which kind. Russian agrees: light blue and dark blue are two separate basic colors, and feelings come in the same careful shades. It rewards people who look twice.',ex:[['Тоска (toska)','A deep longing, sometimes for nothing you can name','Nabokov wrote that no single English word covers all of it.'],['Авось (avos’)','Faith that it might just work out','No plan, some nerve and a shrug toward fate.'],['Надрыв (nadryv)','Emotion stretched to the point of tearing','A favorite state of Dostoevsky’s characters.']],ac:['Learn Cyrillic in the first two weeks. Several letters come from Greek and will look familiar.','Read very short stories in a side-by-side edition. Chekhov is a kind place to start.','Learn the cases one at a time, each with five sentences you would really say.'],v:[2,2,0,0,1,0,1,0,2,0]},
+{k:'POR',n:'Portuguese',t:'You love what is gone, and what may never come.',h:600,m:'saudade',s:'missing what you love',nr:'You can miss a place while you are still standing in it. Portuguese has a famous word for that, and a whole tradition of music built around it. If a sad song can make you strangely happy, you will be at home here.',ex:[['Saudade','A deep, fond longing for someone or something absent','The love that stays after the thing has gone.'],['Cafuné','Running your fingers through someone’s hair','A Brazilian word for a very specific tenderness.'],['Desenrascanço','Getting out of trouble with whatever is at hand','Improvised, a little chaotic and rather proud of itself.']],ac:['Choose Brazil or Portugal early. The sounds differ a lot, and one clear model helps.','Start with bossa nova or fado, one song a week, lyrics in hand.','Keep a notebook only for words about feelings. You will fill it.'],v:[0,0,2,0,0,0,2,0,3,0]},
+{k:'ITA',n:'Italian',t:'You think with all five senses.',h:600,m:'abbiocco',s:'the sleepy spell after lunch',nr:'You remember places by smell and people by voice. Italian is a good match: it is musical, physical and serious about pleasure. Your ear and your hands will pick it up before your head has finished the introduction.',ex:[['Abbiocco','The sleepiness that follows a big meal','An honorable condition, not a personal failing.'],['Magari','If only. Maybe. I wish.','Hope and realism in a single word.'],['Culaccino','The ring a wet glass leaves on the table','Somebody looked at it long enough to name it.']],ac:['Cook one recipe in Italian every week. Food words stay when your hands are busy.','Learn ten gestures along with their phrases. In Italy they are part of the sentence.','Sing. Double consonants and open vowels are easier to feel than to study.'],v:[2,0,2,0,0,2,0,0,0,0]},
+{k:'THA',n:'Thai',t:'You hear the tone, and what is behind it.',h:1100,m:'สนุก',s:'fun, in everything',nr:'You hear when somebody’s “fine” is not fine. Thai needs both halves of that talent. Its five tones change what a word means, and small polite particles carry how you feel about the person in front of you.',ex:[['สนุก (sanuk)','Fun, as something worth finding in everything','Even work goes better with some sanuk in it.'],['เกรงใจ (kreng jai)','Not wanting to be a burden on anyone','The reason you say you are not hungry.'],['ไม่เป็นไร (mai pen rai)','It’s all right. Let it go.','It works for a spilled drink and for a missed train.']],ac:['Give each tone a hand movement and practice them as pairs.','Watch Thai dramas and listen for how speech shifts with elders and friends.','Learn the particles ka and khrap on day one. They make everything you say kinder.'],v:[0,0,0,2,0,2,0,0,2,0]},
+{k:'TUR',n:'Turkish',t:'The world is made of blocks, and you like building.',h:1100,m:'yakamoz',s:'sea glimmer at night',nr:'You understand a thing by assembling it. Turkish builds words the same way: take a root, click on an ending for “my”, another for “from”, another for “plural”. The rules are very regular, and you will enjoy that more than you expect.',ex:[['Yakamoz','The glimmer on the sea at night','Strictly, the glow of tiny sea creatures. In songs it is often moonlight.'],['Hüzün','A melancholy shared by a whole city','Orhan Pamuk gives it a chapter in his book on Istanbul.'],['Gönül','The heart as the place where love and wishes live','Not the organ. The part of you that decides anyway.']],ac:['Learn vowel harmony first. It explains why endings change shape.','Take one root a day and stack endings on it until it becomes a sentence.','Pick one Turkish series and stay with it. The long scenes give you time to listen.'],v:[0,1,0,0,3,0,0,2,0,0]},
+{k:'GRE',n:'Greek',t:'One word for love was never going to be enough for you.',h:1100,m:'μεράκι',s:'soul put into your work',nr:'You like big ideas, and you like them precise. Greek has been sorting out love, duty and beauty for a very long time. You also know more of it than you think: every -logy, -phobia and -graph in English is a door that is already open.',ex:[['Μεράκι (meraki)','Doing something with soul and care','The part of you that ends up inside the thing you made.'],['Φιλότιμο (filotimo)','Honor, generosity and doing right by others','Greeks will tell you it cannot be translated, then talk about it for an hour.'],['Κέφι (kefi)','High spirits that take over a room','Usually involves music, sometimes tables.']],ac:['Learn the alphabet in a weekend. Math class already gave you half of it.','Sort new words by the English words they gave us. It is the quickest vocabulary trick here.','Listen to rebetiko, then ask what the songs are about.'],v:[0,2,1,0,0,0,3,0,0,0]},
+{k:'VIE',n:'Vietnamese',t:'You hear a layer of sound that others do not.',h:1100,m:'thương',s:'love with tenderness',nr:'You notice voices more than faces, and one line of a song can follow you around all day. Vietnamese is close to singing: in the northern accent, six tones turn one syllable into six words. The alphabet is based on Latin letters, so your ears get all the fun.',ex:[['Thương','To love with tenderness and care','The love that wants to know if you have eaten.'],['Duyên','The fate that brings people together','Also used for a quiet kind of charm.'],['Bâng khuâng','A wistful, drifting feeling with no clear cause','Common in poems and on Sunday evenings.']],ac:['Learn the tones with drawn arrows and pick one accent, Hanoi or Saigon, to copy.','Repeat after short clips until your melody matches. Speed can wait.','Learn the family words used for “I” and “you”. They are the key to every conversation.'],v:[2,0,0,0,0,3,0,0,0,0]},
+{k:'SWE',n:'Swedish',t:'You live between enough and just right.',h:600,m:'lagom',s:'just the right amount',nr:'You know when to stop: talking, adding salt, answering email. Swedish culture has a word for that sense of balance and is quietly proud of it. The language is considerate too, with simple verbs and plenty of words an English speaker can guess.',ex:[['Lagom','Not too much, not too little','A compliment, not a compromise.'],['Mångata','The road of light the moon makes on water','Literally “moon street”.'],['Fika','A coffee break that is really about the company','A cinnamon bun is close to mandatory.']],ac:['Learn the sing-song melody early, through music or radio. It carries a lot of the meaning.','Use English as a shortcut: hus, bok and vinter are already yours.','Have one Swedish fika a week. Ten minutes, one topic, no English.'],v:[0,0,0,1,0,0,0,1,2,2]},
+{k:'HEB',n:'Hebrew',t:'You sense the skeleton under the words.',h:1100,m:'פרגון',s:'joy at others’ success',nr:'You look for the structure under the surface and usually find it. Hebrew shows you its bones: three-letter roots run through whole families of words. It is also an old language brought back into daily use, so ancient roots now name everyday modern things.',ex:[['פרגון (firgun)','Honest pleasure in someone else’s success','Praise with no envy and no agenda.'],['דווקא (davka)','Precisely that, and maybe just to be contrary','Of all days, it davka rained today.'],['פראייר (freier)','Someone who lets others take advantage','Nobody wants to be one.']],ac:['Learn the 22 letters, then read signs and song titles without vowels.','Collect roots in families. Each new one explains several words you half know.','Use Israeli pop and film to hear how direct the spoken language is.'],v:[0,2,0,0,2,0,2,0,0,0]},
+{k:'FIN',n:'Finnish',t:'You and silence get along better than most.',h:1100,m:'sisu',s:'grit past the end of grit',nr:'You do not need to fill a pause, and you recharge alone without apologizing. Finnish suits you. It is spelled just as it sounds, it has no future tense, and a comfortable silence can be a perfectly good part of the conversation.',ex:[['Sisu','Grit that keeps going after reason has stopped','What is left when you have run out of everything else.'],['Kalsarikännit','Drinking at home in your underwear with no plan to go out','Finland once gave it an official emoji.'],['Talkoot','Neighbors gathering to get a job done together','Nobody is paid. Somebody brings coffee.']],ac:['Enjoy the easy win first: letters nearly always sound the same, so you can read aloud in days.','Take the 15 cases slowly. Each one mostly replaces a small English word such as in, from or with.','Listen to Yle’s news in easy Finnish, Yle Uutiset selkosuomeksi.'],v:[0,0,0,0,1,0,0,2,3,0]}
+];
+const QS=[
+['When you zone out, where does your mind go?',['Back to one image or detail, over and over',{D:2}],['Into the logic of some unsolved problem',{L:2}],['To a person or a time I miss',{I:1,M:1}],['To what I should do next',{Y:2}],['To what my friends are up to right now',{S:1,C:1}]],
+['Someone sends you a song. What do you notice first?',['The images and wording in the lyrics',{M:2,D:1}],['The beat and how it is put together',{T:2}],['The memory it brings up',{I:1,M:1}],['The texture of the voice and the sound',{D:1,T:1}],['The mood and the story',{E:2}]],
+['What pulls you in every time?',['A photo or video so atmospheric I want to live in it',{D:2,I:1}],['A long read that finally makes something clear',{L:2}],['A story that makes me tear up out of nowhere',{E:2,M:1}],['A strange fact or pattern about how the world works',{Y:2,L:1}],['One beautiful sentence I keep rereading',{M:2}]],
+['At a party where you know no one, you usually…',['Watch quietly and take in the details',{D:1,I:1}],['Start chatting and work out who everyone is',{S:2,P:1}],['Find one person and have a real conversation',{I:1,M:1}],['Spot whoever looks left out and go over',{S:1,C:2}],['Prepare a few topics in my head first',{Y:1,L:1}]],
+['Something goes wrong. Your first move?',['Sit with it for a while before doing anything',{I:2}],['Take it apart until I find the real cause',{L:2,Y:1}],['Tell someone. Talking helps right away',{E:1,C:1}],['Make a list and start on it',{P:2,Y:1}],['Accept it and see what opens up next',{I:1,T:1}]],
+['New things stick best when you…',['See them, feel them, connect them to a mood',{D:2,I:1}],['Understand the logic underneath',{L:2,Y:1}],['Talk them through with other people',{S:1,C:1}],['Hear them and repeat them out loud',{T:2}],['Meet them inside a story or a metaphor',{M:2}]],
+['What do you do with a bad mood?',['Work through it alone and keep it to myself',{I:2}],['Figure out where it came from',{L:2}],['Let it out. Then it’s over',{E:2}],['Get busy with something else',{Y:1,P:1}],['Go to my friends. We carry it together',{C:2,S:1}]],
+['What is language really for?',['Getting information across without confusion',{P:2,L:1}],['Letting out what is inside us',{E:2,M:1}],['Bringing people closer',{S:1,C:2}],['Sorting out my own thoughts',{I:2,L:1}],['Making something beautiful out of the everyday',{M:2,D:1}]],
+['Your favorite way to be alone?',['Out in nature, thinking about nothing',{I:2,T:1}],['Reading or writing to clear my head',{L:1,I:1}],['Headphones on, completely inside the music',{T:2,M:1}],['Deep in a project that takes real focus',{Y:2,D:1}],['Drifting between the past and possible futures',{I:2,M:1}]],
+['You and a friend disagree. You are most likely to…',['Stay calm and lay out my point clearly',{L:1,P:2}],['Feel it first and reason about it later',{E:2}],['Look after their feelings before my argument',{S:2,C:1}],['Hint at it. I’d rather not clash head-on',{S:1,I:1}],['Look for the part we already agree on',{C:2,P:1}]],
+['Beauty is closest to…',['Precise order and symmetry',{Y:1,D:1}],['A moment I could never explain',{D:1,I:2}],['A melody that gives me goosebumps',{T:2,E:1}],['A sentence that reaches the deepest part of me',{M:3}],['One person being kind to another',{C:1,S:2}]],
+['Where does most of your effort go?',['Polishing the details of something I make',{D:2,I:1}],['Getting to the bottom of a question',{L:2}],['Looking after the people who matter to me',{S:1,C:2}],['Building better systems and routines',{Y:2,P:1}],['Getting lost in music, poetry or art',{T:1,M:2}]],
+['Which one sounds like your inner voice?',['“That detail is off, and I’m the only one who saw it.”',{D:2}],['“Hold on, that doesn’t add up.”',{L:2}],['“This is how I feel. So what?”',{E:2}],['“Stick to the plan.”',{Y:2}],['“Wait, is everyone okay?”',{S:2,C:1}]],
+['Your ideal way to work?',['Quiet, alone, deep focus, no interruptions',{I:2,D:1}],['A clear goal and a framework to follow',{L:1,Y:2}],['With people who spark ideas in each other',{C:2,S:1}],['By feel and rhythm, with room to roam',{T:1,E:1,I:1}],['Fast and direct, no detours',{P:2}]],
+['First day in an unfamiliar city. You…',['Wander with no plan and soak up the small things',{D:2,I:1}],['Follow the route I mapped out in advance',{Y:2,L:1}],['Talk to locals and get into daily life',{C:1,S:2}],['Go looking for its sounds and its music',{T:2,M:1}],['Imagine the stories its old streets hold',{M:2,I:1}]],
+['Which talent do you envy most?',['Finding the one word for a complicated feeling',{D:1,M:2}],['Making an argument no one can knock down',{L:2,P:1}],['Making anyone feel seen',{S:2,C:1}],['Making any system run perfectly',{Y:2}],['A genius ear for music and language',{T:2,M:1}]],
+['Silence is…',['A strong statement, sometimes deeper than words',{I:2,M:1}],['An awkward gap that someone should fill',{E:1,P:1}],['A courtesy. No one should be forced to talk',{S:1,C:1}],['Focus. I like how clear my head gets',{I:2,Y:1}],['Part of the rhythm of a conversation',{T:1,M:2}]],
+['What is hardest to put into English?',['An atmosphere that existed for one moment only',{D:2,I:1}],['A tight philosophical argument',{L:2,M:1}],['Several emotions mixed together',{E:2,M:1}],['The fine shades of respect between people',{S:2,T:1}],['How a whole culture feels about fate and belonging',{C:2,I:1}]],
+['Learning a language, which moment would feel best?',['Catching a subtle phrase only that culture has',{D:2,M:1}],['Seeing the logic behind a grammar rule',{L:2,Y:1}],['Saying something I truly feel for the first time',{E:2}],['Chatting easily with a native speaker',{S:1,C:1,T:1}],['Finding a word that English simply doesn’t have',{M:2,I:1}]],
+['A brand-new language. What do you want to know first?',['How it sounds: tones, rhythm, odd noises',{Ph:2}],['How its sentences are put together',{Gr:2}],['Whether the words follow patterns I can work out',{Ind:2}],['The best trick for remembering a lot of words',{Mc:2}],['What the people who speak it are like',{}]],
+['Your natural advantage with languages?',['My ear. Hard sounds come to me quickly',{Ph:2}],['My gut. I can tell when a sentence sounds wrong',{Gr:2}],['My eye for patterns. A few examples are enough',{Ind:2}],['My memory. I link new words to things I know',{Mc:2}],['My drive. I badly want to speak it',{}]],
+['Which of these would make your day?',['Finally cracking a grammar rule',{ES:-2}],['A real connection with someone in their language',{ES:2}],['Spotting a hidden pattern in the vocabulary',{ES:-1}],['Finding the exact words for a feeling',{ES:1}],['Designing a study system that works',{ES:-2}]],
+['In everyday life, you get more joy from…',['Seeing how something works, then predicting it',{ES:-2}],['A moment of true closeness with someone',{ES:2}],['Understanding a complex system from end to end',{ES:-2}],['Sensing what someone needs before they say it',{ES:2}],['Thinking a problem through on my own',{ES:-1}]],
+['You and time: how is that going?',['I often drift back to things that already happened',{past:2}],['I live in the moment and don’t worry much',{pres:2}],['I plan ahead and love a good “what if”',{fut:2}],['Time feels like a circle. It all meets in the present',{cyc:2}],['Honestly, I just go with it',{pres:1}]],
+['When did you last really feel time?',['I remembered something old that doesn’t feel over',{past:2}],['An ordinary moment was so good I didn’t want it to end',{pres:2}],['I pictured myself years from now',{fut:2}],['Something from the past showed up again in a new form',{cyc:2}],['I can’t say I’ve noticed it',{pres:1}]]
+];
+// Scoring and calibration carried over unchanged from the original quiz. Recalculate once real English answers exist.
+const BM=[4.842,4.674,5.022,5.105,3.825,3.527,7.612,2.277,7.212,5.684],BS=[4.237,4.979,3.737,4.525,4.054,2.17,5.016,2.258,4.436,4.556];
+const LB={JPN:.036,FRE:.152,ESP:-.149,GER:-.072,KOR:-.13,ARA:-.031,RUS:.044,POR:-.092,ITA:.031,THA:.099,TUR:-.049,GRE:.051,VIE:.086,SWE:-.046,HEB:.018,FIN:.053};
+const CT={Ph:'T',Gr:'L',Ind:'Y',Mc:'M'},TT={past:'I',pres:'E',fut:'Y',cyc:'M'};
+const cos=(a,b)=>{let d=0,x=0,y=0;a.forEach((p,i)=>{d+=p*b[i];x+=p*p;y+=b[i]*b[i]});return x&&y?d/Math.sqrt(x*y):0};
+const ctr=v=>{const a=v.reduce((x,y)=>x+y)/v.length;return v.map(x=>x-a)};
+const ls=(z,L)=>cos(z,ctr(L.v))+LB[L.k];
+const best=(o,t,z)=>Object.keys(o).reduce((a,b)=>o[b]!==o[a]?(o[b]>o[a]?b:a):z[DK.indexOf(t[b])]>z[DK.indexOf(t[a])]?b:a);
+const score=ans=>{
+ const u=Array(10).fill(0),c={Ph:0,Gr:0,Ind:0,Mc:0},t={past:0,pres:0,fut:0,cyc:0};let es=0;
+ ans.forEach((a,i)=>{if(a==null)return;for(const[k,n]of Object.entries(QS[i][a+1][1])){const d=DK.indexOf(k);if(d>=0)u[d]+=n;else if(k in c)c[k]+=n;else if(k==='ES')es+=n;else t[k]+=n}});
+ const z=u.map((v,i)=>(v-BM[i])/BS[i]);
+ return{z,how:best(c,CT,z),mind:es>1?'E':es<-1?'S':'B',time:best(t,TT,z),rank:[...LG].sort((a,b)=>ls(z,b)-ls(z,a))};
+};
+const $=i=>document.getElementById(i),KEY='mm-lang-1';
+let cur=0,ans=[],lock=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cur,ans}))}catch{}};
+const show=id=>{for(const s of['start','quiz','res'])$(s).hidden=s!==id;scrollTo(0,0)};
+const draw=()=>{
+ const[q,...o]=QS[cur];$('fill').style.width=(cur+1)/QS.length*100+'%';$('num').textContent=`${cur+1} of ${QS.length}`;$('q').textContent=q;$('back').textContent=cur?'Back':'Back to start';
+ $('opts').innerHTML=o.map((x,i)=>`<button aria-pressed="${ans[cur]===i}" data-i="${i}">${x[0]}</button>`).join('');
+};
+const pick=i=>{if(lock)return;lock=true;ans[cur]=i;[...$('opts').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ setTimeout(()=>{lock=false;if(cur<QS.length-1){cur++;save();draw();scrollTo(0,0);$('q').focus({preventScroll:true})}else{save();result()}},260)};
+const mug=L=>{const f=Math.min(25,Math.floor(172/([...L.m].reduce((a,c)=>a+(c>'\u2e80'?1:.56),0))));
+ return`<svg viewBox="0 0 300 220" role="img" aria-label="A mug printed with ${L.m.replace(/"/g,'')}"><path d="M40,30V188Q40,204 56,204H214Q230,204 230,188V30Z" fill="#ffffff"/><ellipse cx="135" cy="30" rx="95" ry="13" fill="#181812"/><ellipse cx="135" cy="30" rx="95" ry="13" fill="none" stroke="#ffffff" stroke-width="6"/><path d="M230,66Q280,66 280,112Q280,158 230,158" fill="none" stroke="#ffffff" stroke-width="15"/><g transform="translate(104,48) scale(.31)"><use href="#mug"/></g><text x="135" y="146" text-anchor="middle" font-size="${f}" font-weight="700" fill="#181812">${L.m}</text><text x="135" y="172" text-anchor="middle" font-size="13" fill="#44463e">${L.s}</text></svg>`};
+const card=(h,b)=>`<div class="card"><h2>${h}</h2>${b}</div>`;
+const word=w=>`<div class="w"><b dir="auto">${w[0]}</b><em>${w[1]}</em><p>${w[2]}</p></div>`;
+const row=(n,p)=>`<div class="r"><span>${n}</span><div><i style="width:${p}%"></i></div></div>`;
+const result=()=>{
+ const r=score(ans),L=r.rank[0],f=s=>s.replaceAll('{L}',L.n),pr=([h,p])=>[h,`<p>${f(p)}</p>`];
+ const top=r.z.map((v,i)=>[DN[i],v]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,v])=>row(n,Math.round(Math.max(.08,Math.min(1,(v+2)/4))*100))).join('');
+ const mx=ls(r.z,L)+1,near=r.rank.slice(1,4).map(l=>row(l.n,Math.round((ls(r.z,l)+1)/mx*100))).join('');
+ $('res').innerHTML=`<div class="hero"><small>Your mind speaks</small><h1>${L.n}</h1><q>${L.t}</q>${mug(L)}</div>`
+ +card('Why it fits you',`<p>${L.nr}</p>`)
+ +card('A word English doesn’t have in one piece',word(L.ex[0]).replace('class="w"','class="w" style="border:0;padding:0;margin-top:10px"'))
+ +card('What stands out in your answers',top)
+ +card('How you learn: '+pr(HOW[r.how])[0],pr(HOW[r.how])[1])+card('How you connect: '+pr(MIND[r.mind])[0],pr(MIND[r.mind])[1])+card('How you see time: '+pr(TIME[r.time])[0],pr(TIME[r.time])[1])
+ +card(`Two more ${L.n} words for you`,L.ex.slice(1).map(word).join(''))
+ +card('Your first month',`<ol>${L.ac.map(a=>`<li>${a}</li>`).join('')}</ol>`)
+ +card('How long it takes',`<p>The US State Department has trained its diplomats to professional level in ${L.n} in about ${L.h.toLocaleString('en-US')} class hours. Ordering dinner takes far fewer.</p>`)
+ +card('Your next closest matches',near)
+ +`<div class="act"><button class="go" id="copy">Copy my result</button><button class="alt" id="again">Take it again</button></div>`;
+ $('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(`My mind speaks ${L.n}: “${L.t}” Which language fits the way you think?`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}};
+ $('again').onclick=()=>{ans=[];cur=0;save();show('start')};show('res')};
+$('begin').onclick=()=>{ans=[];cur=0;draw();show('quiz')};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('back').onclick=()=>{if(cur){cur--;draw()}else show('start')};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.ans?.length===QS.length&&s.cur===QS.length-1){ans=s.ans;cur=s.cur;result()}else if(s?.ans?.length){ans=s.ans;cur=Math.min(s.cur,QS.length-1);draw();show('quiz')}}catch{}
+window.__quiz={LG,QS,score,result:a=>{ans=a;result()}};
+}
+</script>
+</body>
+</html>
